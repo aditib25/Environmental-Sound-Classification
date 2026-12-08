@@ -6,6 +6,8 @@ Environmental sound classification is the task of identifying sounds from audio 
 
 This project explores how different recurrent neural network architectures perform when classifying environmental sounds. It compares three deep learning models — Simple RNN, LSTM, and GRU — using two audio feature representations: MFCC and Log-Mel Spectrograms.
 
+![RNN Architectures](images/architectures.png)
+
 A total of six model configurations are trained and evaluated to compare their classification performance.
 
 ## Dataset
@@ -89,4 +91,19 @@ Early stopping is based on validation loss, and the best model weights are resto
 ## Experiments and Results
 
 Six model configurations are evaluated using the test dataset.
+The following metrics are taken from the notebook's final test comparison table.
 
+![Test Performance Comparison](images/results.png)
+
+## Key Findings
+- GRU with Log-Mel features achieved the best overall performance, with 63.80% accuracy, 68.47% precision, 65.86% recall, and 66.19% macro F1-score.
+- GRU outperformed both Simple RNN and LSTM architectures with both feature extraction techniques.
+- Log-Mel features performed better than MFCC features across all three architectures in terms of accuracy and macro F1-score.
+- LSTM with Log-Mel features showed a considerable improvement over LSTM with MFCC, increasing accuracy from 45.28% to 55.91%.
+- Simple RNN with MFCC recorded the lowest performance, with 34.53% accuracy and 33.76% macro F1-score.
+- Overall, the results indicate that GRU combined with Log-Mel features is the most effective configuration among the six models evaluated.
+
+## Conclusion
+This project presented a comparative study of three deep learning architectures — Simple RNN, LSTM, and GRU — for environmental sound classification using MFCC and Log-Mel features.
+
+The study highlights the importance of selecting both an appropriate neural network architecture and an effective audio feature representation. Among the evaluated configurations, GRU with Log-Mel features emerged as the best-performing model for classifying the 10 environmental sound categories.
